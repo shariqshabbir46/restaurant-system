@@ -39,20 +39,30 @@ public class RestaurantSystem {
         System.out.println("7. View All Bills");
         System.out.println("8. Show Staff Duties");
         System.out.println("9. Exit");
-        System.out.print("\nSelect option (1-9): ");
+    }
+
+    // Reads a whole number from the user. If the user types text or a
+    // decimal instead, it asks again instead of crashing the program.
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            if (sc.hasNextInt()) {
+                return sc.nextInt();
+            }
+            System.out.println("Invalid input! Please enter a number.");
+            sc.next(); // discard the invalid input
+        }
     }
 
     public void handlePlaceOrder() {
         System.out.println("\n--- PLACE ORDER ---");
-        System.out.print("Enter Customer ID: ");
-        int cId = sc.nextInt();
-        
+        int cId = readInt("Enter Customer ID: ");
+
         ArrayList<Integer> itemIds = new ArrayList<>();
         System.out.println("Enter item IDs (0 to finish): ");
-        
+
         while (true) {
-            System.out.print("Item ID: ");
-            int itemId = sc.nextInt();
+            int itemId = readInt("Item ID: ");
             if (itemId == 0) {
                 break;
             }
@@ -68,8 +78,7 @@ public class RestaurantSystem {
 
     public void handleUpdateOrderStatus() {
         System.out.println("\n--- UPDATE ORDER STATUS ---");
-        System.out.print("Enter Order ID: ");
-        int oId = sc.nextInt();
+        int oId = readInt("Enter Order ID: ");
         sc.nextLine();
         
         System.out.println("Options: Placed, Preparing, Ready, Completed");
@@ -81,15 +90,13 @@ public class RestaurantSystem {
 
     public void handleGenerateBill() {
         System.out.println("\n--- GENERATE BILL ---");
-        System.out.print("Enter Order ID: ");
-        int oId = sc.nextInt();
+        int oId = readInt("Enter Order ID: ");
         rest.generateBill(oId);
     }
 
     public void handlePayBill() {
         System.out.println("\n--- PAY BILL ---");
-        System.out.print("Enter Bill ID: ");
-        int bId = sc.nextInt();
+        int bId = readInt("Enter Bill ID: ");
         rest.payBill(bId);
     }
 
@@ -101,7 +108,7 @@ public class RestaurantSystem {
         
         while (loop) {
             obj.displayMainMenu();
-            int opt = obj.sc.nextInt();
+            int opt = obj.readInt("\nSelect option (1-9): ");
             
             switch (opt) {
                 case 1:

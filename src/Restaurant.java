@@ -40,6 +40,25 @@ public class Restaurant {
         System.out.println("------------\n");
     }
 
+    // Searches menu items by name. The search is partial and
+    // case-insensitive, so "bir", "BIRYANI" and "chai" all match.
+    public void searchMenuItemByName(String keyword) {
+        String search = keyword.trim().toLowerCase();
+        boolean found = false;
+
+        System.out.println("\n--- SEARCH RESULTS ---");
+        for (MenuItem item : menu) {
+            if (item.getItemName().toLowerCase().contains(search)) {
+                item.displayItem();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No menu item found for: " + keyword);
+        }
+        System.out.println("----------------------\n");
+    }
+
     public void addCustomer(Customer customer) {
         customers.add(customer);
         System.out.println("Customer '" + customer.getCustomerName() + "' added.");

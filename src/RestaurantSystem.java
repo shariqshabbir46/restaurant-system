@@ -38,7 +38,8 @@ public class RestaurantSystem {
         System.out.println("6. View All Orders");
         System.out.println("7. View All Bills");
         System.out.println("8. Show Staff Duties");
-        System.out.println("9. Exit");
+        System.out.println("9. Search Menu Item");
+        System.out.println("10. Exit");
     }
 
     // Reads a whole number from the user. If the user types text or a
@@ -88,6 +89,14 @@ public class RestaurantSystem {
         rest.updateOrderStatus(oId, status);
     }
 
+    public void handleSearchMenuItem() {
+        System.out.println("\n--- SEARCH MENU ITEM ---");
+        sc.nextLine(); // clear the leftover newline from the menu choice
+        System.out.print("Enter item name to search: ");
+        String keyword = sc.nextLine();
+        rest.searchMenuItemByName(keyword);
+    }
+
     public void handleGenerateBill() {
         System.out.println("\n--- GENERATE BILL ---");
         int oId = readInt("Enter Order ID: ");
@@ -108,7 +117,7 @@ public class RestaurantSystem {
         
         while (loop) {
             obj.displayMainMenu();
-            int opt = obj.readInt("\nSelect option (1-9): ");
+            int opt = obj.readInt("\nSelect option (1-10): ");
             
             switch (opt) {
                 case 1:
@@ -136,6 +145,9 @@ public class RestaurantSystem {
                     obj.rest.demonstrateStaffDuties();
                     break;
                 case 9:
+                    obj.handleSearchMenuItem();
+                    break;
+                case 10:
                     System.out.println("\nThank you!");
                     loop = false;
                     break;

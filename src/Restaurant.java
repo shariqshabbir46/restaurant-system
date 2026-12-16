@@ -145,14 +145,14 @@ public class Restaurant {
         }
     }
 
-    public void generateBill(int id) {
+    public void generateBill(int id, double discountPercent) {
         Order order = orderMap.get(id);
         if (order == null) {
             System.out.println("Order not found!");
             return;
         }
 
-        Bill bill = new Bill(billCount, id, order.getTotalAmount());
+        Bill bill = new Bill(billCount, id, order.getTotalAmount(), discountPercent);
         bills.add(bill);
         billMap.put(billCount, bill);
         billCount++;

@@ -100,7 +100,12 @@ public class RestaurantSystem {
     public void handleGenerateBill() {
         System.out.println("\n--- GENERATE BILL ---");
         int oId = readInt("Enter Order ID: ");
-        rest.generateBill(oId);
+        int discount = readInt("Enter discount % (0 for none, max 50): ");
+        if (discount < 0 || discount > 50) {
+            System.out.println("Invalid discount! Using 0% instead.");
+            discount = 0;
+        }
+        rest.generateBill(oId, discount);
     }
 
     public void handlePayBill() {

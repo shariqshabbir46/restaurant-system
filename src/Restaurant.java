@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 
 public class Restaurant {
@@ -57,6 +58,19 @@ public class Restaurant {
             System.out.println("No menu item found for: " + keyword);
         }
         System.out.println("----------------------\n");
+    }
+
+    // Shows the menu cheapest first. A copy of the list is sorted, so
+    // the original menu order does not change.
+    public void displayMenuSortedByPrice() {
+        ArrayList<MenuItem> sorted = new ArrayList<>(menu);
+        sorted.sort(Comparator.comparingDouble(MenuItem::getItemPrice));
+
+        System.out.println("\n--- MENU (LOW TO HIGH PRICE) ---");
+        for (MenuItem item : sorted) {
+            item.displayItem();
+        }
+        System.out.println("--------------------------------\n");
     }
 
     public void addCustomer(Customer customer) {

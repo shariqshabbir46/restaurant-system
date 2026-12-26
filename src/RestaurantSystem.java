@@ -39,7 +39,8 @@ public class RestaurantSystem {
         System.out.println("7. View All Bills");
         System.out.println("8. Show Staff Duties");
         System.out.println("9. Search Menu Item");
-        System.out.println("10. Exit");
+        System.out.println("10. View Menu Sorted by Price");
+        System.out.println("11. Exit");
     }
 
     // Reads a whole number from the user. If the user types text or a
@@ -122,7 +123,7 @@ public class RestaurantSystem {
         
         while (loop) {
             obj.displayMainMenu();
-            int opt = obj.readInt("\nSelect option (1-10): ");
+            int opt = obj.readInt("\nSelect option (1-11): ");
             
             switch (opt) {
                 case 1:
@@ -153,6 +154,9 @@ public class RestaurantSystem {
                     obj.handleSearchMenuItem();
                     break;
                 case 10:
+                    obj.rest.displayMenuSortedByPrice();
+                    break;
+                case 11:
                     System.out.println("\nThank you!");
                     loop = false;
                     break;

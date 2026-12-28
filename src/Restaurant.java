@@ -135,6 +135,12 @@ public class Restaurant {
             }
         }
 
+        // Do not save an order with no valid items.
+        if (order.getItems().isEmpty()) {
+            System.out.println("Order not placed: no valid items were selected.");
+            return;
+        }
+
         orders.add(order);
         orderMap.put(orderCount, order);
         orderCount++;
@@ -184,6 +190,11 @@ public class Restaurant {
 
     public void displayAllOrders() {
         System.out.println("\n--- ALL ORDERS ---");
+        if (orders.isEmpty()) {
+            System.out.println("No orders placed yet.");
+            System.out.println("------------------\n");
+            return;
+        }
         for (Order o : orders) {
             o.displayOrder();
         }

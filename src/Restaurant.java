@@ -190,6 +190,32 @@ public class Restaurant {
         System.out.println("------------------\n");
     }
 
+    // Shows all orders placed by one customer, with their total spent.
+    public void displayCustomerOrderHistory(int customerID) {
+        Customer customer = findCustomerByID(customerID);
+        if (customer == null) {
+            System.out.println("Customer not found!");
+            return;
+        }
+
+        System.out.println("\n--- ORDER HISTORY: " + customer.getCustomerName() + " ---");
+        boolean found = false;
+        double totalSpent = 0;
+        for (Order order : orders) {
+            if (order.getCustomerID() == customerID) {
+                order.displayOrder();
+                totalSpent += order.getTotalAmount();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No orders found for this customer.");
+        } else {
+            System.out.println("Total spent: Rs. " + totalSpent);
+        }
+        System.out.println("--------------------------------\n");
+    }
+
     public void displayAllBills() {
         System.out.println("\n--- ALL BILLS ---");
         for (Bill b : bills) {
